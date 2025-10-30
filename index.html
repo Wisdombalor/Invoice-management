@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/test.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+   <div class="layout">
+     <aside>
+        <h3>OPANIUM</h3>
+        <nav>
+            <p>MENU</p>
+            <div class="nav-links list">
+                <ul>
+                    <li><a href="#"> <i class="fa-regular fa-house"></i>home</a></li>
+                     <li><a href="#" class="selected"><i class="fa-regular fa-file"></i>invoice</a></li>
+                      <li><a href="#"><i class="fa-regular fa-user"></i>clients</a></li>
+                       <li><a href="#"><i class="fa-solid fa-gear"></i>setings</a></li>
+                </ul>
+            </div>
+        </nav>
+         <button class="menu-icon"><i class="fa-solid fa-bars"></i></button>
+        <div class="filters">
+            <p>FILTERS</p>
+            <ul class="list">
+                <li><a href="#">all</a></li>
+                 <li><a href="#">paid</a></li>
+                  <li><a href="#">pending</a></li>
+                   <li><a href="#">overdue</a></li>
+            </ul>
+        </div>
+    </aside>
+    <main>
+        <header>
+            <input type="search" name="search" id="search" placeholder="search">
+            <div class="profile">
+                <a href="#">John<i class="fa-solid fa-caret-down"></i></a>
+            </div>
+        </header>
+        <section class="table-invoice">
+            <div class="table-container">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>
+                            client
+                        </th>
+                        <th>invoice ID</th>
+                         <th>date</th>
+                         <th>amount</th>
+                        <th>status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>David Marc</td>
+                        <td>WSM001</td>
+                        <td>June 01</td>
+                        <td>$40,000</td>
+                        <td>pending</td>
+                    </tr>
+                    <tr class="selected">
+                        <td>Tiffany Harden
+                        </td>
+                        <td>WSM002</td>
+                        <td>June 03</td>
+                        <td>$1,250</td>
+                        <td>paid</td>
+                    </tr>
+                    <tr>
+                        <td>Nova Media</td>
+                        <td>WSM003</td>
+                        <td>June 05</td>
+                        <td>$4,341</td>
+                        <td>pending</td>
+                    </tr>
+                    <tr>
+                        <td>NextGen Farms</td>
+                        <td>WSM004</td>
+                        <td>June 06</td>
+                        <td>$702</td>
+                        <td>Overdue</td>
+                    </tr>
+                    <tr>
+                        <td>Global Trade Co.</td>
+                        <td>WSM0025</td>
+                        <td>June 18</td>
+                        <td>$10,000</td>
+                        <td>paid</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            </div>
+            <div id="invoice" class="invoice">
+                
+                <div class="invoice-sect-1">
+                    <h2>Invoice</h2>
+                    <div class="invoice-details">
+                       <span>Invoice details: tiffany harden</span>
+                       <span>WSM002</span>
+                    </div>
+                </div>
+                <div class="invoice-sect-2">
+                    <p>Bill to</p>
+                    <p>Tiffany Harden</p>
+                    <p>1234 Moth Road</p>
+                    <p>Nevada</p>
+                </div>
+                <div class="invoice-sect-3">
+                    <div class="invoice-details">
+                       <span>website redesign</span>  <span>$900 </span>
+                     </div>
+                    <div class="invoice-details">
+                       <span>Hosting (6 months)</span>  <span>$180</span>
+                     </div>
+                       <div class="invoice-details">
+                       <span>SEO optimization</span>  <span>$120 </span>
+                     </div>
+
+                       
+                </div>
+                       <div class="invoice-sect-4">
+                 <div class="invoice-details">
+                       <span>Sub total</span>  <span>$1,200</span>
+                     </div>
+                       <div class="invoice-details">
+                       <span>sales tax (4.2%)</span> 
+                        <span>$50</span>
+                     </div>
+            </div>
+                <div class="invoice-sect-5">
+                  
+                        <div class="invoice-details">
+                       <span>Total</span>  <span>$1,250 </span>
+                     </div>
+                         <button id="download" type="submit" class="submit-btn" >download</button>
+                </div>
+            </div>
+        </section>
+    </main>
+   </div>
+
+</body>
+</html>

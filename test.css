@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    /* CUSTOM PROPERTIES */
+  
+
+    /* Colors */
+    --clr-sidebar-bg: #494848;
+    --clr-header-bg: #e0f0ff;
+    --clr-main-bg: #e0f0ff;
+    --clr-text-primary: #000;
+    --clr-text-secondary: #494848;
+    --clr-link-light: #d7d7d7;
+    --clr-link-dark: #fff;
+    --clr-link-hover-bg: #9a9595;
+    --clr-filter-hover-bg: #edebeb;
+    --clr-active-bg: rgb(203, 209, 214);
+    --clr-border-light: #d7d7d7;
+    --clr-border-focus: #2563eb;
+    --clr-button-bg: #2563eb;
+    --clr-button-hover: #005fa3;
+    --clr-button-text: #fff;
+    --clr-bg-header-mobile:#fff;
+    --clr-table-hover:#f0f8ff;
+
+    /* Spacing (Padding/Margin/Gap) */
+    --space-xxs: 0.3rem; /* Used in profile link gap */
+    --space-sm: 0.5rem;
+    --space-md: 0.6rem;
+    --space-lg: 1rem;
+    --space-xl: 1.5rem;
+    --space-xxl: 2rem;
+    --gap-sidebar-y: 3.5rem;
+    --gap-invoice-y: 0.5rem;
+    --gap-invoice-sect-y: 1rem;
+    --gap-invoice-submit-y: 2rem;
+    --gap-table-invoice: var(--space-lg);
+    --gap-header-profile: var(--space-xxs);
+
+    /* Paddings */
+    --pad-sidebar: var(--space-lg) var(--space-xl);
+    --pad-header: var(--space-lg) var(--space-xl);
+    --pad-nav-link-y: var(--space-sm);
+    --pad-nav-link-x: var(--space-md);
+    --pad-input-y: 0.8rem;
+    --pad-input-x: var(--space-xl);
+    --pad-invoice-y: var(--space-lg);
+    --pad-invoice-x: var(--space-xxl);
+    --pad-invoice-sect-y: var(--space-lg); /* for sect 2 */
+    --pad-invoice-detail-y: var(--space-sm);
+    --pad-table-container: var(--space-lg);
+    --pad-table-cell: var(--space-lg);
+    --pad-table-cell-sm: 0.8rem; /* Used in 1024px media query */
+    --pad-submit-btn-y: var(--space-sm);
+    --pad-submit-btn-x: var(--space-lg);
+
+
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.8rem; /* Not used, but common */
+
+    /* Clamped Font Sizes */
+    --fs-nav-link: clamp(0.96rem, 0.5rem + 0.052vw, 1.5rem);
+    --fs-aside-p: clamp(0.8rem, 0.7264rem + 0.3273vw, 1.25rem);
+    --fs-invoice-header: clamp(1rem, 0.8364rem + 0.7273vw, 2rem);
+    --fs-invoice-sect2-p: clamp(0.6667rem, 0.6053rem + 0.2727vw, 1.0417rem);
+    --fs-invoice-details: clamp(0.875rem, 0.7727rem + 0.2vw, 1.5rem);
+    --fs-submit-btn: clamp(0.8rem, 0.64rem + 0.44vw, 1.1rem);
+    --fs-table: clamp(0.6667rem, 0.6053rem + 0.2727vw, 1.5rem);
+    --fs-menu-icon: clamp(0.96rem, 0.8716rem + 0.3927vw, 1.5rem);
+
+    --fs-h2: clamp(1.4rem, 0.3rem + 1.4vw, 2.2rem);
+    --fs-h3: clamp(1.2rem, 1vw + 0.4rem, 1.8rem);
+    --fs-body-lg: clamp(0.875rem, 0.7233rem + 0.6472vw, 1.5rem); /* customer-header p */
+    --fs-body-md: clamp(0.8rem, 0.6vw + 0.4rem, 1.25rem);
+    --fs-body-sm: clamp(0.6076rem, 0.5023rem + 0.4495vw, 1.0417rem);
+}
+
+
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing:border-box;
+    font-family: "poppins", sans-serif;
+    text-transform: capitalize;
+}
+.layout{
+    display: flex;
+    height: 100vh;
+    line-height: 1.5;
+    width: 100%;
+    min-width: 320px;
+}
+
+
+/* *********SIDEBAR********* */
+aside{
+    background-color: var(--clr-sidebar-bg);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: clamp(200px, 18vw, 280px);
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--gap-sidebar-y);
+    padding: var(--pad-sidebar);
+}
+aside ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    /* row-gap: .5rem; */
+}
+aside ul li a{
+    text-decoration: none;
+    display: flex;
+    column-gap: var(--space-sm);
+    justify-content: start;
+    align-items: center;
+    /* color: aliceblue; */
+    padding: var(--pad-nav-link-y) var(--pad-nav-link-x);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-nav-link);
+}
+.nav-links ul li a{
+    color: var(--clr-link-dark);
+      transition: all 500ms ease-in-out;
+}
+.nav-links ul li a:hover{
+    background-color: var(--clr-link-hover-bg);
+}
+.filters ul li a{
+   color: var(--clr-link-light);
+   transition: all 500ms ease-in-out;
+}
+.filters ul li a:hover{
+    background-color: var(--clr-filter-hover-bg);
+    color: var(--clr-text-primary);
+}
+aside h3{
+    /* font-size: 1.1rem; Fixed size, not clamped */
+    font-size: var(--fs-h3);
+}
+aside p{
+    font-size: var(--fs-aside-p);
+    font-weight: 400;
+}
+.menu-icon{
+    display: none;
+}
+
+/* MAIN CONTENT & HEADER */
+
+
+main{
+    flex: 1;
+     overflow-y: auto;
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--pad-header);
+    background-color: var(--clr-header-bg);
+    align-items: center;
+}
+header input{
+    padding: var(--pad-input-y) var(--pad-input-x);
+    width: 50%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border-light);
+}
+header input:focus{
+    border: 1px solid var(--clr-border-focus);
+}
+.profile a{
+    display: flex;
+    column-gap: var(--gap-header-profile);
+    align-items: center;
+    justify-content: start;
+    text-decoration: none;
+    color: var(--clr-text-primary);
+    font-size: var(--fs-body-md); 
+}
+
+
+/* INVOICE */
+
+
+.table-invoice{
+    display: flex;
+    padding: var(--pad-header); 
+    column-gap: var(--gap-table-invoice);
+}
+.invoice{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    row-gap: var(--gap-invoice-y);
+    padding: var(--pad-invoice-y) var(--pad-invoice-x);
+    background-color: var(--clr-main-bg);
+    flex: 1 1 0;
+    border-radius: var(--radius-sm);
+}
+.invoice-sect-1 h2{
+    margin-bottom: var(--space-xl);
+   font-size: var(--fs-h2);
+}
+.invoice-sect-1{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--gap-invoice-sect-y);
+}
+.invoice-sect-1 .invoice-details span:last-child{
+    font-size: var(--fs-invoice-header);
+}
+.invoice-sect-2{
+    padding: var(--pad-invoice-sect-y) 0;
+    border-bottom: 1px solid var(--clr-border-light)
+}
+.invoice-sect-2 p{
+    font-size: var(--fs-invoice-sect2-p);
+}
+.invoice-sect-3, .invoice-sect-4{
+ border-bottom: 1px solid var(--clr-border-light);
+}
+.invoice-sect-3 .invoice-details{
+    padding: var(--pad-invoice-detail-y) 0;
+}
+.invoice-sect-4 .invoice-details{
+    padding: var(--pad-invoice-detail-y) 0;
+}
+.invoice-sect-5{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--gap-invoice-submit-y);
+}
+.invoice-details{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--clr-text-primary);
+    font-size: var(--fs-invoice-details);
+}
+.invoice-details span:last-child{
+   color: var(--clr-text-secondary);
+}
+.submit-btn{
+    width: 100%;
+    padding: var(--pad-submit-btn-y) var(--pad-submit-btn-x);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    background-color: var(--clr-button-bg);
+    border: 1px solid var(--clr-border-light);
+    color: var(--clr-button-text);
+    font-size: var(--fs-submit-btn);
+}
+.submit-btn:hover{
+    background-color: var(--clr-button-hover);
+}
+
+
+/* TABLES */
+
+
+.table-container{
+    flex: 2 1 0;
+    width: 100%;
+    background-color: var(--clr-main-bg);
+    padding: var(--pad-table-container) ;
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+}
+table{
+    border-collapse: collapse;
+    padding: var(--pad-table-container);
+    width:  100%;
+    font-size: var(--fs-table);
+    table-layout: fixed;
+    word-break: break-word;
+}
+.table tr{
+    border-bottom: 1px solid black;
+    padding: var(--pad-table-container);
+}
+th, td{
+   padding: var(--pad-table-cell);
+   border-bottom: 1px solid var(--clr-border-light);
+    word-wrap: break-word;
+    min-width: 100px;
+    text-align: start;
+}
+tbody tr{
+     cursor: pointer;
+     transition: all 500ms ease-in-out;
+}
+tbody tr:hover{
+    background-color: var(--clr-table-hover); 
+}
+tbody tr:active{
+    background-color: var(--clr-active-bg);
+}
+.custom-table tbody tr:nth-child(5) td{
+    border-bottom: none ;
+}
+tr[class]{
+    background-color:var(--clr-table-hover); 
+}
+    
+ /* RESPONSIVENESS */
+
+ 
+@media screen and (max-width:1024px){
+     th, td{
+        word-wrap: break-word;
+       width: auto;
+       white-space: normal;
+       padding: var(--pad-table-cell-sm);
+     }
+     .table-invoice{
+        flex-direction: column;
+        row-gap: var(--space-xxl);
+     }
+     .table-invoice>*{
+        width: 100%;
+     }
+}
+@media screen and (max-width:767px){
+    .layout{
+        flex-direction: column;
+    }
+    aside{
+        height:max-content;
+        width: 100%;
+        z-index: 999;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    nav, .filters{
+        display: none;
+    }
+    .menu-icon{
+        display: block;
+        background-color: transparent;
+        border: none;
+        outline: none;
+    }
+    .menu-icon i{
+        font-size: var(--fs-menu-icon);
+        cursor: pointer;
+    }
+    header{
+        background-color: var(--clr-bg-header-mobile);
+    }
+    header input{
+        width: 100%;
+    }
+    .profile{
+        display: none;
+    }
+    .table-container{
+        overflow-x: auto;
+        flex: 1;
+    }
+    .table-container table{
+        min-width: 480px;
+    }
+}
+ /* @media (max-width:580px) {
+    .table-container{
+      
+        flex: 1;
+        overflow-x: auto;
+        padding: 0;
+    }
+        table{
+            display: block;
+          
+            table-layout: fixed;
+            min-width: 400px;
+        }
+        th, td{
+            width: 100%;
+        }
+        thead{
+            display: none;
+        }
+        tr{
+            display: flex;
+            flex-direction: column;
+            margin-top: 1px solid #d7d7d7;
+            border: 1px solid #000;
+            width: 100%;
+            box-sizing: border-box;
+        } 
+        td{
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+        }
+    } */
